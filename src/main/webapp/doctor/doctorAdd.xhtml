@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Ajouter un Medecin</ui:define>
+
+    <ui:define name="content">
+        <h1>Nouveau Medecin</h1>
+
+        <h:form styleClass="form-card">
+
+            <div class="form-group">
+                <h:outputLabel for="firstName" value="Prenom *"/>
+                <h:inputText id="firstName"
+                             value="#{doctorBean.doctorForm.firstName}"
+                             required="true"
+                             requiredMessage="Le prenom est obligatoire"
+                             styleClass="form-input"/>
+                <h:message for="firstName" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="lastName" value="Nom *"/>
+                <h:inputText id="lastName"
+                             value="#{doctorBean.doctorForm.lastName}"
+                             required="true"
+                             requiredMessage="Le nom est obligatoire"
+                             styleClass="form-input"/>
+                <h:message for="lastName" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="email" value="Email *"/>
+                <h:inputText id="email"
+                             value="#{doctorBean.doctorForm.email}"
+                             required="true"
+                             requiredMessage="L'email est obligatoire"
+                             styleClass="form-input"/>
+                <h:message for="email" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="specialization" value="Specialisation"/>
+                <h:inputText id="specialization"
+                             value="#{doctorBean.doctorForm.specialization}"
+                             styleClass="form-input"
+                             placeholder="ex: Cardiologie"/>
+            </div>
+
+            <div class="form-actions">
+                <h:commandButton value="Enregistrer"
+                                 action="#{doctorBean.createDoctor()}"
+                                 styleClass="btn btn-primary"/>
+                <h:link value="Annuler"
+                        outcome="/doctor/doctorList.xhtml"
+                        styleClass="btn"/>
+            </div>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

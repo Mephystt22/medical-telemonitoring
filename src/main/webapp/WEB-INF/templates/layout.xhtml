@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title><ui:insert name="title">Medical App</ui:insert></title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+
+<h:body>
+
+    <nav class="navbar">
+        <div class="nav-brand">MedApp</div>
+        <div class="nav-links">
+            <h:link value="Accueil" outcome="/index.xhtml"/>
+            <h:link value="Patients" outcome="/patient/patientList.xhtml"/>
+            <h:link value="Mesures" outcome="/measurement/measurementList.xhtml"/>
+            <h:link value="Alertes" outcome="/alert/alertList.xhtml"/>
+            <h:link value="Medecins" outcome="/doctor/doctorList.xhtml"/>
+        </div>
+    </nav>
+
+    <div class="messages-container">
+        <h:messages globalOnly="true" styleClass="messages" showDetail="true"/>
+    </div>
+
+    <div id="content" class="content">
+        <ui:insert name="content"/>
+    </div>
+
+    <footer class="footer">
+        <p>Systeme de Telesurveillance Medicale</p>
+    </footer>
+
+</h:body>
+</html>

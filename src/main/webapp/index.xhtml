@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Accueil</ui:define>
+
+    <ui:define name="content">
+        <h1>Systeme de Telesurveillance Medicale</h1>
+        <p>Bienvenue. Utilisez le menu pour naviguer.</p>
+
+        <div class="home-cards">
+
+            <div class="card">
+                <h3>Patients</h3>
+                <p>Gerer les dossiers patients</p>
+                <h:link value="Voir les patients"
+                        outcome="patient/patientList"
+                        styleClass="btn btn-primary"/>
+            </div>
+
+            <div class="card">
+                <h3>Mesures</h3>
+                <p>Enregistrer les constantes vitales</p>
+                <h:link value="Nouvelle mesure"
+                        outcome="measurement/measurementAdd"
+                        styleClass="btn btn-primary"/>
+            </div>
+
+            <div class="card">
+                <h3>Alertes</h3>
+                <p>Surveiller les alertes critiques</p>
+                <h:link value="Voir les alertes"
+                        outcome="alert/alertList"
+                        styleClass="btn btn-primary"/>
+            </div>
+
+            <div class="card">
+                <h3>Medecins</h3>
+                <p>Gerer le personnel medical</p>
+                <h:link value="Voir les medecins"
+                        outcome="doctor/doctorList"
+                        styleClass="btn btn-primary"/>
+            </div>
+
+        </div>
+    </ui:define>
+
+</ui:composition>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Enregistrer une Mesure</ui:define>
+
+    <ui:define name="content">
+        <h1>Nouvelle Mesure</h1>
+
+        <h:form styleClass="form-card">
+
+            <div class="form-group">
+                <h:outputLabel for="patient" value="Patient *"/>
+                <h:selectOneMenu id="patient"
+                                 value="#{measurementBean.selectedPatientId}"
+                                 required="true"
+                                 requiredMessage="Veuillez choisir un patient"
+                                 styleClass="form-input">
+                    <f:selectItem itemLabel="-- Choisir un patient --" itemValue="0"/>
+                    <f:selectItems value="#{measurementBean.availablePatients}"
+                                   var="p"
+                                   itemLabel="#{p.fullName}"
+                                   itemValue="#{p.id}"/>
+                </h:selectOneMenu>
+                <h:message for="patient" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="temperature" value="Temperature (degC)"/>
+                <h:inputText id="temperature"
+                             value="#{measurementBean.measurement.temperature}"
+                             styleClass="form-input"
+                             placeholder="ex: 37.2"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="heartRate" value="Frequence cardiaque (bpm)"/>
+                <h:inputText id="heartRate"
+                             value="#{measurementBean.measurement.heartRate}"
+                             styleClass="form-input"
+                             placeholder="ex: 75"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="bloodPressure" value="Tension arterielle"/>
+                <h:inputText id="bloodPressure"
+                             value="#{measurementBean.measurement.bloodPressure}"
+                             styleClass="form-input"
+                             placeholder="ex: 120/80"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="glucose" value="Glycemie (mg/dL)"/>
+                <h:inputText id="glucose"
+                             value="#{measurementBean.measurement.bloodGlucose}"
+                             styleClass="form-input"
+                             placeholder="ex: 90"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="oxygen" value="Saturation O2 (%)"/>
+                <h:inputText id="oxygen"
+                             value="#{measurementBean.measurement.oxygenSaturation}"
+                             styleClass="form-input"
+                             placeholder="ex: 98"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="notes" value="Notes"/>
+                <h:inputTextarea id="notes"
+                                 value="#{measurementBean.measurement.notes}"
+                                 styleClass="form-input"
+                                 rows="3"/>
+            </div>
+
+            <div class="form-actions">
+                <h:commandButton value="Enregistrer"
+                                 action="#{measurementBean.recordMeasurement()}"
+                                 styleClass="btn btn-primary"/>
+                <h:link value="Annuler"
+                        outcome="/measurement/measurementList.xhtml"
+                        styleClass="btn"/>
+            </div>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>

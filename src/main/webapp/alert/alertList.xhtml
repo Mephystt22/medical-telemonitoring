@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Alertes</ui:define>
+
+    <ui:define name="content">
+        <h1>Alertes</h1>
+
+        <h:dataTable value="#{alertBean.allAlerts}" var="alert"
+                     styleClass="table"
+                     rendered="#{not empty alertBean.allAlerts}">
+
+            <h:column>
+                <f:facet name="header">Type</f:facet>
+                #{alert.alertType}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Severite</f:facet>
+                <!-- CSS class changes based on severity value -->
+                <h:outputText value="#{alert.severity}"
+                              styleClass="#{alert.severity == 'HIGH' ? 'severity-high'
+                                           : alert.severity == 'MEDIUM' ? 'severity-medium'
+                                           : 'severity-low'}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Message</f:facet>
+                #{alert.message}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Statut</f:facet>
+                #{alert.status}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Date</f:facet>
+                #{alert.createdAt}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Actions</f:facet>
+                <h:form>
+                    <!-- Only shown when alert is NEW -->
+                    <h:commandButton value="Prendre en charge"
+                        action="#{alertBean.acknowledge(alert.id)}"
+                        rendered="#{alert.status == 'NEW'}"
+                        styleClass="btn btn-sm"/>
+                    <!-- Only shown when alert is not yet RESOLVED -->
+                    <h:commandButton value="Resoudre"
+                        action="#{alertBean.resolve(alert.id)}"
+                        rendered="#{alert.status != 'RESOLVED'}"
+                        styleClass="btn btn-sm btn-success"/>
+                </h:form>
+            </h:column>
+
+        </h:dataTable>
+
+        <h:panelGroup rendered="#{empty alertBean.allAlerts}">
+            <p class="empty-msg">Aucune alerte.</p>
+        </h:panelGroup>
+
+    </ui:define>
+
+</ui:composition>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+
+    <ui:define name="title">Ajouter un Patient</ui:define>
+
+    <ui:define name="content">
+        <h1>Nouveau Patient</h1>
+
+        <h:form id="addPatientForm" styleClass="form-card">
+
+            <div class="form-group">
+                <h:outputLabel for="firstName" value="Prenom *"/>
+                <h:inputText id="firstName"
+                             value="#{patientBean.patientForm.firstName}"
+                             required="true"
+                             requiredMessage="Le prenom est obligatoire"
+                             styleClass="form-input"/>
+                <h:message for="firstName" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="lastName" value="Nom *"/>
+                <h:inputText id="lastName"
+                             value="#{patientBean.patientForm.lastName}"
+                             required="true"
+                             requiredMessage="Le nom est obligatoire"
+                             styleClass="form-input"/>
+                <h:message for="lastName" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="email" value="Email *"/>
+                <h:inputText id="email"
+                             value="#{patientBean.patientForm.email}"
+                             required="true"
+                             requiredMessage="L'email est obligatoire"
+                             styleClass="form-input"/>
+                <h:message for="email" styleClass="error-msg"/>
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="phone" value="Telephone"/>
+                <h:inputText id="phone"
+                             value="#{patientBean.patientForm.phone}"
+                             styleClass="form-input"/>
+            </div>
+
+            <div class="form-actions">
+                <h:commandButton value="Enregistrer"
+                                 action="#{patientBean.createPatient()}"
+                                 styleClass="btn btn-primary"/>
+                <h:link value="Annuler"
+                        outcome="/patient/patientList.xhtml"
+                        styleClass="btn"/>
+            </div>
+
+        </h:form>
+    </ui:define>
+
+</ui:composition>
+</html>
